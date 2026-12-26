@@ -33,6 +33,8 @@ import { SavedLivesDrawer } from './components/SavedLivesDrawer';
 import { RoadmapPanel } from './components/RoadmapPanel';
 import { CityHUD } from './components/CityHUD';
 import { MobileControlsSettings } from './components/MobileControlsSettings';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import {
   createInitialMobileInput,
   loadMobileControls,
@@ -484,14 +486,20 @@ export default function App() {
         </div>
       )}
 
-      {/* Subtle audio mute toggle top-right below header */}
-      <button
-        onClick={handleToggleMute}
-        title={muted ? 'Unmute audio' : 'Mute audio'}
-        className="fixed top-[72px] right-6 z-20 p-2 bg-[#0e131b]/90 border border-white/12 rounded-md text-white/75 hover:text-white transition-colors cursor-pointer"
-      >
-        {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-      </button>
+      {/* Subtle audio mute toggle & in-app PWA install trigger top-right below header */}
+      <div className="fixed top-[72px] right-6 z-20 flex items-center gap-2">
+        <PWAInstallButton
+          variant="compact"
+          onInstalled={() => showToast('DTL installed on your device')}
+        />
+        <button
+          onClick={handleToggleMute}
+          title={muted ? 'Unmute audio' : 'Mute audio'}
+          className="p-2 bg-[#0e131b]/90 border border-white/12 rounded-md text-white/75 hover:text-white transition-colors cursor-pointer"
+        >
+          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
+      </div>
 
       {/* Toast Confirmation */}
       {toast && (
@@ -629,6 +637,8 @@ export default function App() {
           DTL – Daily to Life runs in landscape mode only. Turn your device sideways to continue.
         </p>
       </div>
+      {/* Subtle offline status indicator */}
+      <OfflineIndicator />
     </div>
   );
 }

@@ -11,7 +11,20 @@ const indexHtml = path.join(distDir, 'index.html');
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
-app.use(express.static(distDir, { maxAge: '1h' }));
+app.use(
+  express.static(distDir, {
+    maxAge: '1h',
+    setHeaders: (res, filePath) => {
+      if (
+        filePath.endsWith('sw.js') ||
+        filePath.endsWith('registerSW.js') ||
+        filePath.endsWith('manifest.webmanifest')
+      ) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
+  }),
+);
 
 app.get('*', (_req, res) => {
   if (fs.existsSync(indexHtml)) {

@@ -4,6 +4,7 @@ import {
   MobileControlSettings,
 } from '../data/mobileControls';
 import { soundEngine } from '../engine/soundEngine';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface MobileControlsSettingsProps {
   settings: MobileControlSettings;
@@ -333,20 +334,23 @@ export function MobileControlsSettings({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-5 py-3 border-t border-white/10 bg-[#0b0f16]">
-          <span className="text-xs text-white/50">
+        <div className="flex items-center justify-between gap-3 px-5 py-3 border-t border-white/10 bg-[#0b0f16]">
+          <span className="text-xs text-white/50 truncate">
             Preferences save automatically on this device
           </span>
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playClick();
-              onClose();
-            }}
-            className="px-5 py-1.5 text-xs font-semibold rounded-md bg-[#d99b26] text-[#0a0d12] hover:bg-[#e5ab3c] cursor-pointer"
-          >
-            Done
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton variant="panel" />
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                onClose();
+              }}
+              className="px-5 py-1.5 text-xs font-semibold rounded-md bg-[#d99b26] text-[#0a0d12] hover:bg-[#e5ab3c] cursor-pointer"
+            >
+              Done
+            </button>
+          </div>
         </div>
       </div>
     </div>
