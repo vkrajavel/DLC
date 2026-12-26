@@ -1,11 +1,7 @@
 services:
   - type: web
     name: dtl-daily-to-life
-    runtime: static
+    runtime: node
     rootDir: .
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npm start
