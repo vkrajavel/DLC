@@ -1,0 +1,6 @@
+{
+  "name": "DTL – Daily to Life",
+  "description": "Playable 3D opening birth sequence and age 0–70 character creator for DTL – Daily to Life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
